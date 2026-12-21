@@ -131,20 +131,17 @@ plt.savefig("../Images/06_yoy_change.png", dpi=150)
 plt.close()
 print("  Saved: 06_yoy_change.png")
 
-# ── Chart 7: State-wise Bar (CMIE 2024 published data) ────────────────────────
-states = pd.DataFrame({
-    "State":  ["Haryana", "Rajasthan", "Jharkhand", "Bihar", "UP", "Punjab",
-               "West Bengal", "Kerala", "Telangana", "Tamil Nadu", "Maharashtra", "Gujarat"],
-    "Rate":   [26.7, 24.5, 17.8, 12.4, 8.9, 7.8, 6.5, 8.3, 5.5, 4.5, 4.0, 2.1]
-})
-colors_s = ["#e74c3c" if r > 15 else "#e67e22" if r > 8 else "#27ae60" for r in states["Rate"]]
+# ── Chart 7: State-wise Bar (PLFS 2023-24, MoSPI) ─────────────────────────────
+states = pd.read_csv("../Dataset/plfs_2023_24_states.csv").sort_values("Rate", ascending=False)
+colors_s = ["#e74c3c" if r > 5 else "#e67e22" if r > 3 else "#27ae60" for r in states["Rate"]]
 
 plt.figure(figsize=(13, 5))
 bars = plt.bar(states["State"], states["Rate"], color=colors_s, width=0.6)
 for bar, val in zip(bars, states["Rate"]):
     plt.text(bar.get_x() + bar.get_width()/2, bar.get_height() + 0.3,
              f"{val}%", ha="center", fontsize=9, fontweight="bold")
-plt.title("State-wise Unemployment Rate in India 2024 (CMIE Data)")
+plt.title("State-wise Unemployment Rate in India 2023-24 (PLFS, MoSPI)")
+plt.ylim(0, states["Rate"].max() + 1)
 plt.xlabel("State")
 plt.ylabel("Rate (%)")
 plt.xticks(rotation=20)
@@ -155,18 +152,16 @@ plt.close()
 print("  Saved: 07_state_wise.png")
 
 # ── Chart 8: Education Paradox ────────────────────────────────────────────────
-edu = pd.DataFrame({
-    "Education":    ["Illiterate", "Primary", "Secondary", "Graduate+"],
-    "Rate":         [0.9, 1.8, 5.2, 18.4]
-})
+edu = pd.read_csv("../Dataset/plfs_2023_24_education.csv")
 
 plt.figure(figsize=(9, 5))
 bars = plt.barh(edu["Education"], edu["Rate"],
-                color=["#27ae60", "#3498db", "#e67e22", "#e74c3c"], height=0.45)
+                color=["#27ae60", "#2ecc71", "#3498db", "#5dade2", "#e67e22", "#e74c3c", "#c0392b"], height=0.55)
 for bar, val in zip(bars, edu["Rate"]):
     plt.text(val + 0.2, bar.get_y() + bar.get_height()/2,
              f"{val}%", va="center", fontsize=12, fontweight="bold")
-plt.title("Education Paradox – Graduates Face Highest Unemployment (CMIE 2024)")
+plt.title("Education Paradox – Graduates Face Highest Unemployment (PLFS 2023-24)")
+plt.xlim(0, edu["Rate"].max() + 2)
 plt.xlabel("Rate (%)")
 plt.grid(axis="x", linestyle="--", alpha=0.5)
 plt.tight_layout()
@@ -184,12 +179,12 @@ print("""
   1. Peak unemployment was in 2020 at 7.86% due to COVID
   2. Fastest recovery: 2022-2023, dropped to 4.17%
   3. Youth unemployment (15-24) is 15.75% - nearly 4x overall
-  4. Female rate has been consistently close to male rate
-  5. Haryana has 12x higher unemployment than Gujarat
-  6. Graduate unemployment paradox persists across years
-  7. ML predicts unemployment to stabilize below 4% by 2027
+  4. Women's rate was slightly higher until 2018, lower than men's since 2019
+  5. Kerala (7.2%) has about 6.5x the unemployment of Gujarat (1.1%) - PLFS 2023-24
+  6. Graduates face 13.0% unemployment vs 0.2% for the not literate - PLFS 2023-24
+  7. ML predicts unemployment to fall below 4.5% by 2027
 """)
 print("=" * 55)
-print("  Data: World Bank API + CMIE India (real data)")
+print("  Data: World Bank API + PLFS 2023-24, MoSPI (real data)")
 print("  Author: Basavaraj Biradar")
 print("=" * 55)
