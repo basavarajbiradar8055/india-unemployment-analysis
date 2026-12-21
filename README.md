@@ -1,6 +1,6 @@
 # 📊 India Unemployment Analysis (2010–2024)
 
-> **Real data from World Bank API | Python | Pandas | Matplotlib | Seaborn | Scikit-learn | ML Prediction**
+> **Real data: World Bank API + PLFS 2023-24 (MoSPI) | Python | Pandas | Matplotlib | Seaborn | Scikit-learn | ML Prediction**
 
 ---
 
@@ -18,11 +18,10 @@ This project analyzes **India unemployment data (2010–2024)**: overall, male, 
 |---|---|
 | Q1 | How has unemployment changed from 2010 to 2024? |
 | Q2 | Which gender is more affected? |
-| Q3 | Which age group faces the highest unemployment? |
+| Q3 | How much higher is youth (15–24) unemployment than the overall rate? |
 | Q4 | Does more education guarantee a job in India? |
 | Q5 | Which states have the highest/lowest unemployment? |
-| Q6 | Is urban or rural unemployment higher? |
-| Q7 | What will unemployment look like in 2025–2027? |
+| Q6 | What will unemployment look like in 2025–2027? |
 
 ---
 
@@ -85,7 +84,7 @@ india-unemployment-analysis/
 | Mean Rate | 6.84% |
 | Median Rate | 7.63% |
 | Std Deviation | 1.35% |
-| Lowest Rate | 4.17% (2023) |
+| Lowest Rate | 4.17% (2023 and 2024) |
 | Highest Rate | 7.86% (2020 – COVID) |
 | ML Prediction 2025 | 4.96% |
 | ML Prediction 2027 | 4.49% |
