@@ -8,7 +8,7 @@
 
 Despite being one of the fastest-growing economies, India faces a serious unemployment challenge. A large youth population, education-jobs mismatch, and gender gap affect millions of families every year.
 
-This project analyzes **real India unemployment data (2010–2024)** from the **World Bank Open Data API**, broken down by gender, age, education, and state — and uses **Machine Learning** to predict future trends.
+This project analyzes **India unemployment data (2010–2024)**: overall, male, female and youth rates from the **World Bank Open Data API**, plus education-level and state-wise rates from **CMIE (2024)** — and uses **Machine Learning** to predict future trends.
 
 ---
 
@@ -49,6 +49,7 @@ india-unemployment-analysis/
 | Rows | 15 (2010–2024) |
 | Columns | Year, Overall Rate, Male Rate, Female Rate, Youth Rate |
 | Format | CSV |
+| Education & state figures | CMIE 2024 values, entered in `Python/unemployment_analysis.py` |
 
 ---
 
