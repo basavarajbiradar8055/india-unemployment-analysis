@@ -1,6 +1,6 @@
 # 📊 India Unemployment Analysis (2010–2024)
 
-> **Real data: World Bank API + PLFS 2023-24 (MoSPI) | Python | Pandas | Matplotlib | Seaborn | Scikit-learn | ML Prediction**
+> **Real data: World Bank Open Data + PLFS 2023-24 (MoSPI) | Python | Pandas | Matplotlib | Seaborn | Scikit-learn | ML Prediction**
 
 ---
 
@@ -8,7 +8,7 @@
 
 Despite being one of the fastest-growing economies, India faces a serious unemployment challenge. A large youth population, education-jobs mismatch, and gender gap affect millions of families every year.
 
-This project analyzes **India unemployment data (2010–2024)**: overall, male, female and youth rates from the **World Bank Open Data API**, plus education-level and state-wise rates from India's official **PLFS 2023-24 survey (MoSPI)** — and uses **Machine Learning** to predict future trends.
+This project analyzes **India unemployment data (2010–2024)**: overall, male, female and youth rates from **World Bank Open Data**, plus education-level and state-wise rates from India's official **PLFS 2023-24 survey (MoSPI)** — and uses **Machine Learning** to predict future trends.
 
 ---
 
