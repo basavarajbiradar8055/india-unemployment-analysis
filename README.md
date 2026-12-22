@@ -50,8 +50,7 @@ pip install -r requirements.txt
 python Python/unemployment_analysis.py
 ```
 
-The script prints the results of each step and saves the 8 charts in `Images/`.
-To download the latest numbers from the World Bank, set `DOWNLOAD_FRESH_DATA = True` at the top of the script.
+Run it from the project folder. The script prints the results of each step and saves the 8 charts in `Images/`.
 
 ---
 
@@ -59,7 +58,7 @@ To download the latest numbers from the World Bank, set `DOWNLOAD_FRESH_DATA = T
 
 | Step | What happens |
 |---|---|
-| 1. Load the data | Reads the 3 CSV files (downloads the World Bank data from its API if the file is missing) |
+| 1. Load the data | Reads the 3 CSV files with Pandas |
 | 2. Check and clean | Missing values, duplicates, missing years, numeric types, rates between 0 and 100% |
 | 3. Summary statistics | Mean, median, standard deviation, highest and lowest year |
 | 4. ML forecast | Linear Regression on 2010–2024, forecast for 2025–2027 |
@@ -90,7 +89,6 @@ To download the latest numbers from the World Bank, set `DOWNLOAD_FRESH_DATA = T
 - **Matplotlib** — Charts & visualizations
 - **Seaborn** — Heatmap & styled charts
 - **Scikit-learn** — Linear Regression ML model
-- **World Bank API** — Data download (urllib + json)
 - **Git & GitHub** — Version control
 
 ---
